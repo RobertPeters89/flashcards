@@ -1,4 +1,4 @@
-import { response, Router } from "express";
+import { Router } from "express";
 import { Card } from "./Card";
 import { validationCard } from "./validationCard";
 
@@ -22,4 +22,10 @@ cardRoutes.post("/", async (request, response) => {
   });
 
   response.status(201).json(card);
+});
+
+cardRoutes.get("/", async (request, response) => {
+  const cards = await Card.find({ ownerId: response.locals.userId });
+
+  response.json(cards);
 });
