@@ -2,6 +2,7 @@ import express from "express";
 import { fromNodeHeaders, toNodeHandler } from "better-auth/node";
 import { auth } from "./auth";
 import { requireAuth } from "./requireAuth";
+import { cardRoutes } from "./cardRoutes";
 
 export const app = express();
 
@@ -21,7 +22,7 @@ app.get("/api/me", requireAuth, async (request, response) => {
   response.json(session?.user);
 });
 
-app.use("/api/cards", requireAuth);
+app.use("/api/cards", requireAuth, cardRoutes);
 
 app.use((request, response) => {
   response.status(404).json({ error: "Not found" });
