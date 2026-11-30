@@ -1,3 +1,43 @@
+# Flashcards
+
+Eine Flashcard-App mit GitHub-Login. Backend und Frontend sind zwei getrennte Projekte.
+
+## Projekte starten
+
+Die beiden Projekte laufen in zwei Terminals.
+
+### Backend (Port 3001)
+
+```
+cd backend
+npm install
+npm run dev
+```
+
+### Frontend (Port 5173)
+
+```
+cd frontend
+npm install
+npm run dev
+```
+
+Danach ist die Seite unter http://localhost:5173 erreichbar.
+
+## Tests ausführen
+
+```
+cd backend
+npm test
+```
+
+```
+cd frontend
+npm test
+```
+
+---
+
 Challenges: Recap Project 8
 
     💡 This recap project has one challenge. The whole task is on this page: the app, the structure, the API contract and the tickets. There is no template and no starter: you create the repository and both projects yourself. How you use Claude Code is up to you.
