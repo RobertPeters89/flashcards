@@ -1,10 +1,17 @@
-// Die fertige App aus app.ts holen
 import { app } from "./app";
+import { connectDatabase } from "./database";
 
-// Auf diesem Port läuft das Backend
 const port = 3001;
 
-// Den Server starten und eine Meldung im Terminal ausgeben
-app.listen(port, () => {
-  console.log(`Server läuft auf http://localhost:${port}`);
+async function startServer() {
+  await connectDatabase();
+
+  app.listen(port, () => {
+    console.log(`Server running on http://localhost:${port}`);
+  });
+}
+
+startServer().catch((error) => {
+  console.error(error);
+  process.exit(1);
 });

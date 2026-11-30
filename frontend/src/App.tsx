@@ -1,11 +1,12 @@
-// Die Hauptkomponente der Seite. Sie zeigt vorerst nur eine Überschrift.
+import LoginBar from "./components/LoginBar.tsx";
+
 function App() {
   return (
     <main>
       <h1>Flashcards</h1>
+      <LoginBar />
     </main>
   );
 }
 
-// Exportieren, damit main.tsx und die Tests App nutzen können
 export default App;

@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "tsx watch src/server.ts",
+    "dev": "tsx watch --env-file=.env src/server.ts",
     "test": "vitest run"
   },
   "keywords": [],
@@ -13,7 +13,9 @@
   "type": "module",
   "dependencies": {
     "better-auth": "^1.7.29",
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "mongodb": "^7.9.1",
+    "mongoose": "^9.13.1"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",

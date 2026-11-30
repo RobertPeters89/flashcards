@@ -1,24 +1,32 @@
-// Express ist das Framework, das HTTP-Anfragen entgegennimmt
 import express from "express";
+import { fromNodeHeaders, toNodeHandler } from "better-auth/node";
+import { auth } from "./auth";
+import { requireAuth } from "./requireAuth";
 
-// Wir erstellen die App und exportieren sie, damit server.ts und die Tests sie nutzen können
 export const app = express();
 
-// Damit Express JSON im Body einer Anfrage lesen kann (zum Beispiel beim Anlegen einer Karte)
+app.all("/api/auth/*splat", toNodeHandler(auth));
+
 app.use(express.json());
 
-// Health-Route: zeigt, dass der Server läuft
 app.get("/api/health", (request, response) => {
   response.json({ status: "ok" });
 });
 
-// Diese Funktion läuft nur, wenn keine Route oben gepasst hat: unbekannte Adresse = 404
+app.get("/api/me", requireAuth, async (request, response) => {
+  const session = await auth.api.getSession({
+    headers: fromNodeHeaders(request.headers),
+  });
+
+  response.json(session?.user);
+});
+
+app.use("/api/cards", requireAuth);
+
 app.use((request, response) => {
   response.status(404).json({ error: "Not found" });
 });
 
-// Zentraler Error-Handler: fängt alle Fehler der App ab.
-// Express erkennt ihn daran, dass die Funktion genau vier Parameter hat.
 app.use(
   (
     error: Error,
@@ -26,9 +34,7 @@ app.use(
     response: express.Response,
     next: express.NextFunction,
   ) => {
-    // Den Fehler schreiben wir ins Terminal, damit wir ihn sehen
     console.error(error);
-    // Dem Browser sagen wir nur allgemein, dass etwas schiefging
     response.status(500).json({ error: "Internal server error" });
   },
 );
