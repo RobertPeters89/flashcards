@@ -4,6 +4,7 @@ import type { CardItemProps } from "../types";
 
 export default function CardItem({ card, onCardUpdate }: CardItemProps) {
   const [isEditing, setIsEditing] = useState(false);
+  const [showAnswer, setShowAnswer] = useState(false);
   const [question, setQuestion] = useState(card.question);
   const [answer, setAnswer] = useState(card.answer);
   const [topic, setTopic] = useState(card.topic);
@@ -25,6 +26,14 @@ export default function CardItem({ card, onCardUpdate }: CardItemProps) {
 
     await updateCard(changedCard);
     onCardUpdate();
+  }
+
+  function flipCard() {
+    if (showAnswer === true) {
+      setShowAnswer(false);
+    } else {
+      setShowAnswer(true);
+    }
   }
 
   function startEditing() {
@@ -59,7 +68,7 @@ export default function CardItem({ card, onCardUpdate }: CardItemProps) {
 
   if (isEditing) {
     return (
-      <li>
+      <li className="card">
         <label>
           Question{" "}
           <input
@@ -84,31 +93,59 @@ export default function CardItem({ card, onCardUpdate }: CardItemProps) {
           />
         </label>
 
-        <button type="button" onClick={saveCard}>
-          Save
-        </button>
-        <button type="button" onClick={cancelEditing}>
-          Cancel
-        </button>
+        <div className="card-buttons">
+          <button type="button" onClick={saveCard}>
+            Save
+          </button>
+          <button type="button" onClick={cancelEditing}>
+            Cancel
+          </button>
+        </div>
       </li>
     );
   }
 
+  let knownText = "no";
+
+  if (card.known === true) {
+    knownText = "yes";
+  }
+
+  let flipClass = "card-flip";
+
+  if (showAnswer === true) {
+    flipClass = "card-flip flipped";
+  }
+
   return (
-    <li>
-      <p>Question: {card.question}</p>
-      <p>Answer: {card.answer}</p>
-      <p>Topic: {card.topic}</p>
-      <p>Known: {card.known ? "yes" : "no"}</p>
-      <button type="button" onClick={toggleKnown}>
-        Toggle known
+    <li className="card">
+      <button type="button" className={flipClass} onClick={flipCard}>
+        <span className="card-face card-front">
+          <span className="card-label">Question</span>
+          <span className="card-text">{card.question}</span>
+          <span className="card-info">Topic: {card.topic}</span>
+          <span className="card-hint">Click to flip</span>
+        </span>
+
+        <span className="card-face card-back">
+          <span className="card-label">Answer</span>
+          <span className="card-text">{card.answer}</span>
+          <span className="card-info">Known: {knownText}</span>
+          <span className="card-hint">Click to flip</span>
+        </span>
       </button>
-      <button type="button" onClick={startEditing}>
-        Edit
-      </button>
-      <button type="button" onClick={deleteThisCard}>
-        Delete
-      </button>
+
+      <div className="card-buttons">
+        <button type="button" onClick={toggleKnown}>
+          Toggle known
+        </button>
+        <button type="button" onClick={startEditing}>
+          Edit
+        </button>
+        <button type="button" onClick={deleteThisCard}>
+          Delete
+        </button>
+      </div>
     </li>
   );
 }
