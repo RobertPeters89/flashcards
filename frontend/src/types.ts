@@ -18,4 +18,5 @@ export type CardFormProps = Readonly<{
 
 export type CardListProps = Readonly<{
   cards: Card[];
+  onCardUpdate: () => void;
 }>;

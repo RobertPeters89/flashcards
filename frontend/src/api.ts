@@ -25,3 +25,23 @@ export async function createCard(newCard: NewCard): Promise<Card> {
 
   return data;
 }
+
+export async function updateCard(card: Card): Promise<Card> {
+  const response = await fetch("/api/cards/" + card.id, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      question: card.question,
+      answer: card.answer,
+      topic: card.topic,
+      known: card.known,
+    }),
+  });
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error);
+  }
+
+  return data;
+}
