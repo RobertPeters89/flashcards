@@ -6,8 +6,8 @@ import mongoose from "mongoose";
 export const cardRoutes = Router();
 
 cardRoutes.post("/", async (request, response) => {
-  const data = request.body;              
-  const userId = response.locals.userId;  
+  const data = request.body;
+  const userId = response.locals.userId;
 
   const errorMessage = validationCard(data);
   if (errorMessage) {
@@ -17,8 +17,8 @@ cardRoutes.post("/", async (request, response) => {
   const newCard = {
     question: data.question.trim(),
     answer: data.answer.trim(),
-    topic: (data.topic ?? "").trim(), 
-    ownerId: userId,                  
+    topic: (data.topic ?? "").trim(),
+    ownerId: userId,
   };
 
   const card = await Card.create(newCard);
@@ -35,7 +35,7 @@ cardRoutes.get("/", async (request, response) => {
 });
 
 cardRoutes.put("/:id", async (request, response) => {
-  const cardId = request.params.id;       
+  const cardId = request.params.id;
   const data = request.body;
   const userId = response.locals.userId;
 
@@ -56,9 +56,9 @@ cardRoutes.put("/:id", async (request, response) => {
   };
 
   const card = await Card.findOneAndUpdate(
-    { _id: cardId, ownerId: userId },  
-    updatedValues,                     
-    { new: true }                      
+    { _id: cardId, ownerId: userId },
+    updatedValues,
+    { new: true },
   );
 
   if (!card) {
@@ -66,4 +66,21 @@ cardRoutes.put("/:id", async (request, response) => {
   }
 
   response.json(card);
+});
+
+cardRoutes.delete("/:id", async (request, response) => {
+  const cardId = request.params.id;
+  const userId = response.locals.userId;
+
+  if (!mongoose.isValidObjectId(cardId)) {
+    return response.status(404).json({ error: "Card not found" });
+  }
+
+  const card = await Card.findOneAndDelete({ _id: cardId, ownerId: userId });
+
+  if (!card) {
+    return response.status(404).json({ error: "Card not found" });
+  }
+
+  response.status(204).send();
 });
