@@ -4,17 +4,23 @@ import CardForm from "./CardForm";
 import CardList from "./CardList";
 
 export default function MyCards() {
-    const { data: cards, mutate } = useSWR("/api/cards", fetchCards);
+  const {
+    data: cards,
+    mutate,
+    error,
+    isLoading,
+  } = useSWR("/api/cards", fetchCards);
 
-    function handleCardAdded() {
-        mutate();
-    }
+  function handleCardAdded() {
+    mutate();
+  }
 
-    return (
-        <div>
-            <CardForm onCardAdded={handleCardAdded} />
-
-            {cards && <CardList cards={cards} />}
-        </div>
-    );
+  return (
+    <div>
+      <CardForm onCardAdded={handleCardAdded} />
+      {isLoading && <p>Loading cards...</p>}
+      {error && <p role="alert">Cards could not be loaded</p>}
+      {cards && <CardList cards={cards} />}
+    </div>
+  );
 }
