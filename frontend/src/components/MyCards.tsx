@@ -15,12 +15,26 @@ export default function MyCards() {
     mutate();
   }
 
+  function handleCardUpdate() {
+    mutate();
+  }
+
+  let cardsContent = null;
+
+  if (isLoading) {
+    cardsContent = <p>Loading cards...</p>;
+  } else if (error) {
+    cardsContent = <p role="alert">Cards could not be loaded.</p>;
+  } else if (cards?.length === 0) {
+    cardsContent = <p>You have no cards yet.</p>;
+  } else if (cards) {
+    cardsContent = <CardList cards={cards} onCardUpdate={handleCardUpdate} />;
+  }
+
   return (
     <div>
       <CardForm onCardAdded={handleCardAdded} />
-      {isLoading && <p>Loading cards...</p>}
-      {error && <p role="alert">Cards could not be loaded</p>}
-      {cards && <CardList cards={cards} />}
+      {cardsContent}
     </div>
   );
 }

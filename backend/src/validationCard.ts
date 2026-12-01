@@ -1,4 +1,4 @@
-export function validationCard(body: any): string | null {
+export function validationCard(body: any, checkKnown = false): string | null {
   if (!body) {
     return "Request body is missing";
   }
@@ -25,6 +25,10 @@ export function validationCard(body: any): string | null {
 
   if (body.topic !== undefined && body.topic.trim().length > 40) {
     return "Topic must be at most 40 characters";
+  }
+
+  if (checkKnown && typeof body.known !== "boolean") {
+    return "Known must be true or false";
   }
 
   return null;
