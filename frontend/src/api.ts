@@ -45,3 +45,13 @@ export async function updateCard(card: Card): Promise<Card> {
 
   return data;
 }
+
+export async function deleteCard(id: string): Promise<void> {
+  const response = await fetch("/api/cards/" + id, {
+    method: "DELETE",
+  });
+
+  if (!response.ok) {
+    throw new Error("Card could not be deleted");
+  }
+}

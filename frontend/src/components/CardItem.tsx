@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { updateCard } from "../api";
+import { deleteCard, updateCard } from "../api";
 import type { CardItemProps } from "../types";
 
 export default function CardItem({ card, onCardUpdate }: CardItemProps) {
@@ -7,7 +7,6 @@ export default function CardItem({ card, onCardUpdate }: CardItemProps) {
   const [question, setQuestion] = useState(card.question);
   const [answer, setAnswer] = useState(card.answer);
   const [topic, setTopic] = useState(card.topic);
-  const [errorMessage, setErrorMessage] = useState("");
 
   async function toggleKnown() {
     let newKnown = true;
@@ -32,7 +31,6 @@ export default function CardItem({ card, onCardUpdate }: CardItemProps) {
     setQuestion(card.question);
     setAnswer(card.answer);
     setTopic(card.topic);
-    setErrorMessage("");
     setIsEditing(true);
   }
 
@@ -41,8 +39,6 @@ export default function CardItem({ card, onCardUpdate }: CardItemProps) {
   }
 
   async function saveCard() {
-    setErrorMessage("");
-
     const changedCard = {
       id: card.id,
       question: question,
@@ -51,14 +47,14 @@ export default function CardItem({ card, onCardUpdate }: CardItemProps) {
       known: card.known,
     };
 
-    try {
-      await updateCard(changedCard);
-      setIsEditing(false);
-      onCardUpdate();
-    } catch (error) {
-      const myError = error as Error;
-      setErrorMessage(myError.message);
-    }
+    await updateCard(changedCard);
+    setIsEditing(false);
+    onCardUpdate();
+  }
+
+  async function deleteThisCard() {
+    await deleteCard(card.id);
+    onCardUpdate();
   }
 
   if (isEditing) {
@@ -94,8 +90,6 @@ export default function CardItem({ card, onCardUpdate }: CardItemProps) {
         <button type="button" onClick={cancelEditing}>
           Cancel
         </button>
-
-        {errorMessage && <p role="alert">{errorMessage}</p>}
       </li>
     );
   }
@@ -111,6 +105,9 @@ export default function CardItem({ card, onCardUpdate }: CardItemProps) {
       </button>
       <button type="button" onClick={startEditing}>
         Edit
+      </button>
+      <button type="button" onClick={deleteThisCard}>
+        Delete
       </button>
     </li>
   );
